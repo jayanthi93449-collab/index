@@ -1,0 +1,41 @@
+import random
+
+# Sample vocabulary with meanings
+vocab = {
+    "benevolent": "kind and generous",
+    "gregarious": "sociable and outgoing",
+    "meticulous": "very careful and precise",
+    "lucid": "clear and easy to understand",
+    "audacious": "bold and daring",
+    "ephemeral": "lasting for a very short time",
+    "pragmatic": "dealing with things sensibly and realistically",
+    "obstinate": "stubborn and unwilling to change",
+    "serene": "calm and peaceful",
+    "vivid": "producing powerful feelings or strong images"
+}
+
+# Function to generate MCQ
+def generate_mcq(vocab, num_questions=5):
+    words = list(vocab.keys())
+    selected_words = random.sample(words, num_questions)
+    
+    for i, word in enumerate(selected_words, 1):
+        correct_meaning = vocab[word]
+        # Get 3 wrong meanings
+        wrong_meanings = random.sample(
+            [vocab[w] for w in words if w != word],
+            3
+        )
+        options = wrong_meanings + [correct_meaning]
+        random.shuffle(options)
+
+        print(f"\nQuestion {i}: What is the meaning of '{word}'?")
+        for idx, option in enumerate(options, ord('A')):
+            print(f"  {chr(idx)}. {option}")
+
+        # Optional: Print correct answer
+        correct_letter = chr(ord('A') + options.index(correct_meaning))
+        print(f"Correct Answer: {correct_letter}")
+
+# Run the quiz
+generate_mcq(vocab, num_questions=5)
